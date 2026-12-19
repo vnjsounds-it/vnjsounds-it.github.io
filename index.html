@@ -198,6 +198,15 @@ section.sec.bio,section.sec.social,section.sec.contact{position:relative}
 #mus.on .eq i:nth-child(2){animation-delay:.2s}#mus.on .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eqb{0%,100%{height:4px}50%{height:15px}}
 @media (prefers-reduced-motion:reduce){#mus.on .eq i{animation:none;height:10px}}
+#ck{position:fixed;left:14px;right:14px;bottom:14px;max-width:420px;z-index:10000;background:var(--ink);color:var(--white);border:2px solid var(--pink);border-radius:18px;padding:14px 16px 16px;font:14px/1.45 var(--text);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#ck[hidden]{display:none}
+body.ckon #mus{display:none}
+#ck p{margin:0 0 12px}
+#ck a{color:var(--pink)}
+#ck .ckb{display:flex;align-items:center;gap:10px}
+#ck button{padding:12px 14px;border-radius:999px;border:2px solid var(--pink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;background:transparent;color:var(--pink)}
+#ck button.y{flex:1.7;background:var(--pink);color:var(--ink)}
+#ck button#ckN{flex:.7;padding:6px 8px;border:1px solid rgba(251,244,248,.55);color:var(--white);font-weight:400;font-size:12px}
 </style>
 </head>
 <body>
@@ -230,7 +239,7 @@ section.sec.bio,section.sec.social,section.sec.contact{position:relative}
 <section class="sec bio after" id="chapBio" aria-label="Chi è"><div class="wrap"><h2 class="rv">Chi è</h2><div class="cols"><div id="bio-text"></div><div class="cover rv" role="img" aria-label="Copertina di Labirinto"><i id="coverI"></i></div></div></div></section>
 <section class="sec social after" aria-label="Social"><div class="wrap"><h2 class="rv">Seguili</h2><ul id="social-list"></ul></div></section>
 <section class="sec contact after" aria-label="Contatti"><div class="wrap"><h2 class="rv">Contatti</h2><p class="rv">Per concerti, collaborazioni o video, scrivici in privato.</p><a class="go rv" id="contactLink" href="#" target="_blank" rel="noopener">Scrivici su Instagram</a></div></section>
-<footer><div class="wrap"><span>© <span id="year"></span> VN’J</span><span>Tutti i diritti riservati · <a href="privacy.html" style="color:inherit">Privacy</a></span><span style="flex-basis:100%;opacity:.8;font-size:.9em">Sito web © <span id="year2"></span> <a href="mailto:scognamiglio.developer@outlook.it" style="color:inherit;text-decoration:underline">Andrea Scognamiglio</a></span></div></footer>
+<footer><div class="wrap"><span>© <span id="year"></span> VN’J</span><span>Tutti i diritti riservati · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="#cookie" id="ckOpen" style="color:inherit">Preferenze cookie</a></span><span style="flex-basis:100%;opacity:.8;font-size:.9em">Sito web © <span id="year2"></span> <a href="mailto:scognamiglio.developer@outlook.it" style="color:inherit;text-decoration:underline">Andrea Scognamiglio</a></span></div></footer>
 
 <section class="room" id="room" aria-live="polite">
   <div class="bg"></div>
@@ -449,6 +458,26 @@ addEventListener("scroll",()=>{ const c=$("coverI"); if(!c) return; const r=c.pa
   ["pointerdown","keydown","touchend"].forEach(ev=>addEventListener(ev,first,{once:false,passive:true}));
   b.addEventListener("click",()=>{ if(!a.paused&&started){ want=false; stop(); } else { want=true; play(); } });
   document.addEventListener("visibilitychange",()=>{ if(document.hidden){ a.pause(); } else if(started&&want&&!stopping&&b.classList.contains("on")){ a.play().catch(()=>{}); } });
+})();
+</script>
+<div id="ck" role="dialog" aria-label="Cookie e statistiche" hidden><p>Aiutaci a far crescere VN’J: con Google Analytics contiamo le visite per capire quali canzoni ascoltate di più. Non ti chiediamo nome o email. <a href="privacy.html">Privacy</a></p><div class="ckb"><button type="button" class="y" id="ckY">Accetta</button><button type="button" id="ckN">Rifiuta</button></div></div>
+<script>
+(function(){
+  var KEY="vnj_consent", TAG="GTM-TC85CS4F", MID="G-WH8X9NGTN8", loaded=false, box=document.getElementById("ck");
+  function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function set(v){ try{ localStorage.setItem(KEY,v); }catch(e){} }
+  function load(){ if(loaded) return; loaded=true; window["ga-disable-"+MID]=false; window.dataLayer=window.dataLayer||[]; window.gtag=function(){ dataLayer.push(arguments); }; gtag("js",new Date());
+    var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtm.js?id="+TAG; document.head.appendChild(s); }
+  function wipe(){ window["ga-disable-"+MID]=true; var h=location.hostname, parts=h.split(".");
+    document.cookie.split(";").forEach(function(c){ var n=c.split("=")[0].trim(); if(n.indexOf("_ga")===0){ ["",h,"."+h,"."+parts.slice(-3).join("."),"."+parts.slice(-2).join(".")].forEach(function(d){ document.cookie=n+"=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/"+(d?";domain="+d:""); }); } }); }
+  function show(){ box.hidden=false; document.body.classList.add("ckon"); }
+  function hide(){ box.hidden=true; document.body.classList.remove("ckon"); }
+  document.getElementById("ckY").addEventListener("click",function(){ set("yes"); load(); hide(); });
+  document.getElementById("ckN").addEventListener("click",function(){ set("no"); wipe(); hide(); });
+  document.getElementById("ckOpen").addEventListener("click",function(e){ e.preventDefault(); show(); });
+  var v=get();
+  if(v==="yes") load(); else if(v!=="no") setTimeout(show,1500);
+  if(location.hash==="#cookie") show();
 })();
 </script>
 </body>
